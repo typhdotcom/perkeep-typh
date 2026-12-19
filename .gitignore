@@ -1,0 +1,12 @@
+# build artifacts
+/.direnv/
+/.perkeep/
+/result
+/result-*
+/target/
+.lake/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
