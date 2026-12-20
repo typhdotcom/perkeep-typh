@@ -134,7 +134,15 @@
 
       config = lib.mkIf cfg.enable {
         environment.systemPackages = [ cfg.package ];
-        environment.sessionVariables = layout "$HOME/.local/state/perkeep" cfg.listen;
+        environment.sessionVariables =
+          layout "$HOME/.local/state/perkeep" cfg.listen
+          // lib.mapAttrs' (
+            name: _:
+            let
+              var = builtins.replaceStrings [ "-" ] [ "_" ] (lib.toUpper name);
+            in
+            lib.nameValuePair "PERKEEP_${var}_STATE" "$HOME/.local/state/perkeep-${name}"
+          ) cfg.instances;
 
         systemd.user.services = {
           perkeepd = {
