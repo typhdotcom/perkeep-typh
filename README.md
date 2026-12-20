@@ -5,12 +5,26 @@ Nix packaging, NixOS module, development shell, and operational tasks for the
 
 ## Outputs
 
-- `packages.default`: `perkeepd`, `pk`, `pk-get`, `pk-put`, and `pk-mount` built
-  from the pinned `perkeep-src` input (`github:typhdotcom/perkeep`).
+- `packages.default`: `perkeepd`, `pk`, `pk-get`, `pk-put`, `pk-mount` built
+  from the pinned `perkeep-src` input (`github:typhdotcom/perkeep`), plus
+  `perkeep-local` for running a self-contained store against a state directory
+  without hardcoding ports or requiring a system service.
+- `packages.perkeep`, `packages.perkeep-local`: the Go binaries and the local
+  store wrapper individually.
 - `nixosModules.default`: configures `services.perkeep` (`perkeepd` user service
   in `$XDG_STATE_HOME/perkeep`, session variables for the `pk` tools, additional
   named `instances`, and `pk-mount` services via `mounts`).
 - `devShells.default`: Go, `gopls`, `fuse3`, and Nushell for working on the fork.
+
+## Self-contained stores (`perkeep-local`)
+
+```nu
+# Ephemeral server on a free loopback port (reuses a live store if client-config.json answers)
+perkeep-local --state .perkeep -- pk-put permanode -title example
+
+# Persistent foreground server for interactive work
+perkeep-local --state .perkeep
+```
 
 ## Tasks
 
